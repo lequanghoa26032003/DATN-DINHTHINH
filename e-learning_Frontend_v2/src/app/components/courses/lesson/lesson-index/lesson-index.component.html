@@ -1,0 +1,126 @@
+<div class="grid grid-cols-12 gap-5 mt-5">
+    <div class="col-span-9">
+        <div class="lesson">
+            <div class="lesson-header">
+                <div class="lesson-breadcrumb">
+                    <a routerLink="/elearning/khoa-hoc">Khóa học</a>
+                    &nbsp;
+                    <i class="bi bi-chevron-right text-sm"></i>
+                    <span>&nbsp; {{ listData.title }}</span>
+                </div>
+                <div class="lesson-header-top">
+                    <h4 class="lesson-header-title">{{ listData.title }}</h4>
+                    <app-submit-form-button *ngIf="permission.includes('course-add-member')" (click)="openMember()" class="ml-auto mr-5" icon="bi bi-people" bgColor="blue"
+                    [btnText]="listData.numberOfMemberWaiting == 0 ? 'Thành viên' : 'Thành viên ( + ' + listData.numberOfMemberWaiting + ' )'"></app-submit-form-button>
+                    <app-submit-form-button *ngIf="permission.includes('lesson-create')" (click)="openModal()" class="" icon="bi bi-plus-circle"
+                    btnText="Thêm mới"></app-submit-form-button>
+                    <app-submit-form-button *ngIf="permission.includes('course-get-off')" (click)="comfirmGetOff()" class="" icon="bi bi-box-arrow-left"
+                    btnText="Thoát khóa học"></app-submit-form-button>
+                </div>
+
+                <div class="lesson-header-desc">{{ listData.description }}
+                </div>
+                <div class="lesson-item-footer" style="border-top: 0;">
+                    <div>
+                        <i class="bi bi-person-check fsize-18"></i> {{listData.nameTeacher}}
+                    </div>
+                    <div>
+                        <i class="bi bi-calendar3"></i> {{listData.numberOfLesson}} bài
+                    </div>
+                    <div>
+                        <i class="bi bi-people fsize-18"></i> {{listData.numberOfMember}} thành viên
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="lesson !mt-5" style="padding-top: 20px;">
+            <div *ngFor="let item of listData.lessons" class="lesson-item">
+                <div class="lesson-header-top">
+                    <!-- <router-link class="lesson-header-title lesson-title" :to="`/side-bar/lesson/${item.slug}`">{{ item.title }}</router-link>
+                    <el-dropdown trigger="click" class="lesson-item-icon">
+                        <span class="el-dropdown-link">
+                            <i class="bi bi-three-dots"></i>
+                        </span>
+                        <template #dropdown>
+                            <el-dropdown-menu>
+                                <el-dropdown-item class="clearfix " @click="editModal(item.slug)">
+                                    <div class="icon-dropdown">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </div>
+                                </el-dropdown-item>
+                                <el-dropdown-item class="clearfix " @click="editModal(item.slug)">
+                                    <div class="icon-dropdown">
+                                        <i class="bi bi-pencil-square"></i> Thêm bài thi
+                                    </div>
+                                </el-dropdown-item>
+                                <el-dropdown-item class="clearfix" @click="deleteItem(item.slug)">
+                                    <div class="icon-dropdown">
+                                        <i class="bi bi-trash3"></i> Xóa
+                                    </div>
+
+                                </el-dropdown-item>
+                            </el-dropdown-menu>
+                        </template>
+                    </el-dropdown> -->
+                    <!-- <a (click)="sendPage(item)" class="lesson-header-title lesson-title cursor-pointer">{{ item.title }}</a> -->
+                    
+                    <a routerLink="/elearning/bai-hoc/{{item.slug}}" class="lesson-header-title lesson-title cursor-pointer">{{ item.title }}</a>
+                    
+                    <button *ngIf="permission.includes('lesson-update')" class="lesson-item-icon" mat-button [matMenuTriggerFor]="menu">
+                        <i class="bi bi-three-dots"></i>
+                    </button>
+                    <mat-menu #menu="matMenu">
+
+                        <button (click)="editModal(item.slug)"
+                            class="w-full p-2 text-start text-blue-500 hover:bg-gray-200 border-b border-solid border-gray-200 ">
+                            <i class="mr-2 bi bi-pencil-square"></i> Sửa bài học
+
+                        </button>
+                        <!-- <button (click)="editModalExam(item.exams)"
+                            class="w-full p-2 text-start text-green-500 hover:bg-gray-200 border-b border-solid border-gray-200 ">
+                            <i class="mr-2 bi bi-pencil-square"></i> Bài kiểm tra
+
+                        </button> -->
+                        <button (click)="confirmDelete(item.slug, item.title)"
+                            class="w-full p-2 text-start text-red-600 hover:bg-gray-200 border-b border-solid border-gray-200">
+                            <i class="mr-2 bi bi-trash3"></i> Xóa bài học
+                        </button>
+                      
+                    </mat-menu>
+                </div>
+                <div *ngFor="let file of item.files" class="lesson-content">
+                    <img *ngIf="file.type == 'docx'" src="../../../../../assets/image/word.png" alt="">
+                    <img *ngIf="file.type == 'xlsx'" src="../../../../../assets/image/excel.jpg" alt="">
+                    <img *ngIf="file.type == 'pdf'" src="../../../../../assets/image/pdf.png" alt="">
+                    <img *ngIf="file.type == 'pptx'" src="../../../../../assets/image/powerpoint.jpg" alt="">
+                    
+                    <a>
+                        {{ file.name }}
+                    </a>
+                </div>
+                <div *ngFor="let exam of item.exams" class="lesson-content">
+                    <div class="lesson-content-item">
+                        <img src="../../../../../assets/image/exam.png" alt="">
+                        <a (click)="examInfoModal(exam.slug, exam.checkTime)">{{ exam.title }}</a>
+
+                        <span  class="px-2 py-1 text-white rounded text-sm" [ngClass]="exam.checkTime == 'Hết hạn' ? 'bg-red-600' : exam.checkTime == 'Đã mở' ? 'bg-green-600' : 'bg-yellow-600'">
+                            {{ exam.checkTime}}
+                        </span>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <app-no-data *ngIf="countLesson == 0"></app-no-data>
+
+        </div>
+
+    </div>
+    <div class="col-span-3">
+        <app-news></app-news>
+        <!-- <chatList></chatList> -->
+    </div>
+</div>

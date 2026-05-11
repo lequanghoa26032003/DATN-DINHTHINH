@@ -1,0 +1,26 @@
+# Backend
+e-learning_Backend/vendor/
+e-learning_Backend/node_modules/
+e-learning_Backend/.env
+e-learning_Backend/.env.backup
+e-learning_Backend/.env.production
+e-learning_Backend/storage/*.key
+e-learning_Backend/public/build/
+e-learning_Backend/public/hot/
+e-learning_Backend/public/storage/
+e-learning_Backend/.phpunit.cache
+e-learning_Backend/.phpunit.result.cache
+
+# Frontend
+e-learning_Frontend_v2/node_modules/
+e-learning_Frontend_v2/dist/
+e-learning_Frontend_v2/.angular/
+
+# IDE
+.idea/
+.vscode/
+.fleet/
+
+# Git backups
+.git_bak/
+*/.git_bak/
